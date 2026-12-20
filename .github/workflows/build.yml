@@ -29,6 +29,7 @@ jobs:
       - name: Build APK
         run: |
           buildozer -v android debug || true
+          export JAVA_HOME=/usr/lib/jvm/temurin-17-jdk-amd64 && buildozer -v android debug || true
           SDK=$HOME/.buildozer/android/platform/android-sdk
           yes | $SDK/tools/bin/sdkmanager --sdk_root=$SDK --licenses || true
           $SDK/tools/bin/sdkmanager --sdk_root=$SDK "build-tools;34.0.0"
